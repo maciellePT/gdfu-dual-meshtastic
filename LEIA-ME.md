@@ -1,4 +1,4 @@
-# Bootloader DUAL r8 para Meshtastic (Bluetooth + rádio): T114 e RAK4631
+# Bootloader DUAL r8 para Meshtastic (Bluetooth + rádio): T114, RAK4631 e Wio Tracker L1 Pro
 
 O bootloader GDFU DUAL do MeshCore, corrigido para funcionar com o **Meshtastic oficial**. Não é preciso alterar o firmware Meshtastic. Continua a funcionar com MeshCore/lusoFW.
 
@@ -8,12 +8,15 @@ O bootloader GDFU DUAL do MeshCore, corrigido para funcionar com o **Meshtastic 
 
 ## Que pasta usar
 
-Descarregue o [Meshtastic_DUAL_r8_T114_RAK4631.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/Meshtastic_DUAL_r8_T114_RAK4631.zip). Lá dentro:
+Descarregue o [Meshtastic_DUAL_r8.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/Meshtastic_DUAL_r8.zip). Lá dentro:
 
 | Placa | 433 MHz | 868 MHz |
 |---|---|---|
 | Heltec T114 | `T114_433` | `T114_868` |
 | RAK4631 | `RAK4631_433` | `RAK4631_868` |
+| Seeed Wio Tracker L1 Pro / L1 | – | `WioL1Pro_868` |
+
+⚠️ **A Wio Tracker L1 Pro 1W é outra placa. Não use estes ficheiros nela.** Tem o mesmo ID de USB, por isso aceitaria o bootloader errado sem avisar.
 
 Confirme a placa e a banda antes de copiar. O bootloader não consegue detetar um ficheiro da banda errada.
 
@@ -27,7 +30,7 @@ Em cada pasta:
 1. Guarde a configuração do nó: `meshtastic --export-config > no.yaml`
 2. Carregue duas vezes no RESET. Aparece uma drive USB.
 3. Copie o `*_update.uf2` da sua pasta e espere que a placa reinicie.
-4. **Só se o nó vinha do MeshCore:** duplo RESET e copie o `Meshtastic_nRF52_factory_erase_v3_S140_….uf2`, que vem no zip oficial do Meshtastic. Use o `6.1.0`, que serve para as duas placas.
+4. **Só se o nó vinha do MeshCore:** duplo RESET e copie o `Meshtastic_nRF52_factory_erase_v3_S140_….uf2`, que vem no zip oficial do Meshtastic. Use o `6.1.0` para T114 e RAK4631, e o `7.3.0` para a Wio Tracker L1 Pro.
 5. Duplo RESET e copie o `.uf2` do **Meshtastic oficial** para a sua placa. Faça-o sempre, porque a troca de bootloader pode estragar o fim do firmware que lá estava.
 6. Abra a drive mais uma vez e confirme no `INFO_UF2.TXT` a versão `gdfu-2026.11.3-dual-r8`.
 
@@ -37,7 +40,7 @@ O nó só aceita o comando de quem for administrador. Ponha a chave pública do 
 
 ## 3. Atualizar por rádio
 
-1. Vá buscar o `firmware-nrf52840-<versão>.zip` à página de releases do Meshtastic e tire de lá o ficheiro **`firmware-<placa>-<versão>-ota.zip`**. Para o T114 é `firmware-heltec-mesh-node-t114-…-ota.zip` e para o RAK4631 é `firmware-rak4631-…-ota.zip`.
+1. Vá buscar o `firmware-nrf52840-<versão>.zip` à página de releases do Meshtastic e tire de lá o ficheiro **`firmware-<placa>-<versão>-ota.zip`**. Para o T114 é `firmware-heltec-mesh-node-t114-…-ota.zip`, para o RAK4631 é `firmware-rak4631-…-ota.zip` e para a L1 Pro é `firmware-seeed_wio_tracker_L1-…-ota.zip` (não o `L1_Pro_1W` nem o `L1_eink`).
 2. Ligue o **proxy** em modo GDFU, na mesma banda do nó. Serve qualquer placa com o proxy GDFU: os kits estão em https://github.com/maciellePT/lusofw/releases. Ligue a app GDFU ao `GFSK DFU PROXY`.
 3. Com o seu nó local ligado ao computador, envie:
    ```
