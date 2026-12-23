@@ -12,19 +12,20 @@ Unofficial: this is not a Meshtastic project, and not the official GDFU.
 
 ## Download
 
-Get the files from the [Releases page](https://github.com/maciellePT/gdfu-dual-meshtastic/releases). Version string: `gdfu-2026.11.3-dual-r8`.
+**[Everything in one zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/Meshtastic_DUAL_r8_T114_RAK4631.zip)** (includes the instructions in Portuguese), or one file for your board and band:
 
-| Files | Board | GDFU frequency |
-|---|---|---|
-| `T114_DUAL_433_*` | Heltec T114, 433 MHz | 433.175 MHz |
-| `T114_DUAL_868_*` | Heltec T114, 868 MHz | 864.1 MHz |
-| `RAK4631_DUAL_433_*` | RAK4631, 433 MHz version | 433.175 MHz |
-| `RAK4631_DUAL_868_*` | RAK4631, 868 MHz version | 864.1 MHz |
+| Board | GDFU frequency | USB (recommended) | Bluetooth | SWD |
+|---|---|---|---|---|
+| Heltec T114, 433 MHz | 433.175 MHz | [update.uf2](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_433/T114_DUAL_433_update.uf2) | [bootloader_only_ble_ota.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_433/T114_DUAL_433_bootloader_only_ble_ota.zip) | [SWD.hex](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_433/T114_DUAL_433_SWD.hex) |
+| Heltec T114, 868 MHz | 864.1 MHz | [update.uf2](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_868/T114_DUAL_868_update.uf2) | [bootloader_only_ble_ota.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_868/T114_DUAL_868_bootloader_only_ble_ota.zip) | [SWD.hex](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/T114_868/T114_DUAL_868_SWD.hex) |
+| RAK4631, 433 MHz version | 433.175 MHz | [update.uf2](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_433/RAK4631_DUAL_433_update.uf2) | [bootloader_only_ble_ota.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_433/RAK4631_DUAL_433_bootloader_only_ble_ota.zip) | [SWD.hex](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_433/RAK4631_DUAL_433_SWD.hex) |
+| RAK4631, 868 MHz version | 864.1 MHz | [update.uf2](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_868/RAK4631_DUAL_868_update.uf2) | [bootloader_only_ble_ota.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_868/RAK4631_DUAL_868_bootloader_only_ble_ota.zip) | [SWD.hex](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/RAK4631_868/RAK4631_DUAL_868_SWD.hex) |
 
-- `*_update.uf2`: copy onto the USB drive (recommended)
+- `*_update.uf2`: copy onto the USB drive
 - `*_bootloader_only_ble_ota.zip`: install over Bluetooth with the nRF DFU app
-- `*_SWD.hex`: recovery with an SWD programmer
-- `Meshtastic_DUAL_r8_T114_RAK4631.zip`: everything, with instructions in Portuguese (LEIA-ME)
+- `*_SWD.hex`: recovery with an SWD programmer (right-click, "Save link as")
+
+Version string: `gdfu-2026.11.3-dual-r8`. Checksums: [SHA256SUMS.txt](r8/SHA256SUMS.txt).
 
 ## Install (once, on the bench)
 

@@ -8,7 +8,7 @@ O bootloader GDFU DUAL do MeshCore, corrigido para funcionar com o **Meshtastic 
 
 ## Que pasta usar
 
-Descarregue o `Meshtastic_DUAL_r8_T114_RAK4631.zip` na [página de Releases](https://github.com/maciellePT/gdfu-dual-meshtastic/releases). Lá dentro:
+Descarregue o [Meshtastic_DUAL_r8_T114_RAK4631.zip](https://github.com/maciellePT/gdfu-dual-meshtastic/raw/main/r8/Meshtastic_DUAL_r8_T114_RAK4631.zip). Lá dentro:
 
 | Placa | 433 MHz | 868 MHz |
 |---|---|---|
